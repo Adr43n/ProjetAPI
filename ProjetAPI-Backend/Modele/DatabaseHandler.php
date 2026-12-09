@@ -29,10 +29,12 @@ class DatabaseHandler {
      */
     private function __construct(){
         try{
-            $this->server = "localhost";
-            $this->db = "r301";
-            $this->login = "r301";
-            $this->mdp = "7z3AgWdX54Zkq5!";
+            // Identifiants lus dans config.php (non versionne, voir config.example.php)
+            $config = require __DIR__ . '/../../config.php';
+            $this->server = $config['db']['host'];
+            $this->db = $config['db']['name'];
+            $this->login = $config['db']['user'];
+            $this->mdp = $config['db']['password'];
 
             // Connexion PDO avec configuration minimale
             $this->linkpdo = new PDO(

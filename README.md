@@ -4,8 +4,9 @@
 https://r301.kilya.coop/
 
 
-Identifiants:
-admin    admin
+## Configuration de l'application
+Les identifiants de base de données et la clé JWT ne sont pas versionnés.
+Copier `config.example.php` en `config.php` à la racine du projet, puis renseigner les valeurs.
 
 ## Configuration Apache
 ### MODs à installer

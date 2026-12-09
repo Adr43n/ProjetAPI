@@ -10,10 +10,12 @@ class DatabaseHandlerAuth {
 
     private function __construct() {
         try {
+            // Identifiants lus dans config.php (non versionne, voir config.example.php)
+            $config = require __DIR__ . '/../config.php';
             $this->pdo = new PDO(
-                "mysql:host=localhost;dbname=auth_db",
-                "root",
-                ""
+                "mysql:host=" . $config['auth_db']['host'] . ";dbname=" . $config['auth_db']['name'],
+                $config['auth_db']['user'],
+                $config['auth_db']['password']
             );
             $this->pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch(Exception $e) {
